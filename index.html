@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Chelsea CHEN — Hong Kong</title>
-<meta name="description" content="Chelsea CHEN is a designer and developer based in Hong Kong. Personal site, selected work and contact." />
+<title>Xiaoyang CHEN (Chelsea) — Hong Kong</title>
+<meta name="description" content="Xiaoyang (Chelsea) CHEN is a marketing postgraduate at City University of Hong Kong, working across market research, data analytics and cross-border operations." />
 <meta name="theme-color" content="#0b0c10" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23f5f3ee' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
 <style>
@@ -82,12 +82,13 @@
 
   .brand {
     font-family: var(--serif);
-    font-size: 1.3rem;
+    font-size: 1.22rem;
     letter-spacing: .02em;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: .6rem;
+    white-space: nowrap;
   }
 
   .brand::before {
@@ -97,6 +98,7 @@
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 4px var(--accent-soft);
+    flex: none;
   }
 
   .nav-links {
@@ -198,7 +200,7 @@
     line-height: 1.08;
     letter-spacing: -.015em;
     margin: 0 0 1.6rem;
-    max-width: 20ch;
+    max-width: 22ch;
   }
 
   h1 em {
@@ -207,7 +209,7 @@
   }
 
   .lede {
-    max-width: 56ch;
+    max-width: 60ch;
     font-size: clamp(1.02rem, 1.5vw, 1.18rem);
     color: var(--muted);
     margin: 0 0 2.6rem;
@@ -312,52 +314,106 @@
     font-size: .92rem;
   }
 
-  .facts dt, .facts .label { color: var(--muted); }
+  .facts .label { color: var(--muted); }
   .facts .value { text-align: right; }
 
-  /* ---------- cards ---------- */
-  .card-grid {
+  /* ---------- timeline ---------- */
+  .timeline {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.4rem;
+    position: relative;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: clamp(1.2rem, 3vw, 2.6rem);
+    padding-bottom: 2.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .timeline-when {
+    font-size: .82rem;
+    letter-spacing: .04em;
+    color: var(--muted);
+    padding-top: .35rem;
+    white-space: nowrap;
+  }
+
+  .timeline-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.28rem;
+    margin: 0 0 .25rem;
+  }
+
+  .timeline-role {
+    font-size: .93rem;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+
+  .timeline-body ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .timeline-body li { margin-bottom: .5rem; }
+  .timeline-body li strong { color: var(--fg); font-weight: 600; }
+
+  /* ---------- education ---------- */
+  .edu-grid {
+    display: grid;
     gap: 1.1rem;
   }
 
-  .card {
+  .edu {
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 1.9rem 1.7rem;
+    padding: 1.6rem 1.7rem;
     background: var(--bg-soft);
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    transition: border-color .25s ease, box-shadow .25s ease;
   }
 
-  .card:hover {
-    transform: translateY(-4px);
+  .edu:hover {
     border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     box-shadow: var(--shadow);
   }
 
-  .card h3 {
+  .edu-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .4rem 1rem;
+    margin-bottom: .2rem;
+  }
+
+  .edu h3 {
     font-family: var(--serif);
     font-weight: 400;
     font-size: 1.16rem;
-    margin: 0 0 .6rem;
-  }
-
-  .card p {
     margin: 0;
+  }
+
+  .edu-when { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+  .edu-degree { font-size: .92rem; color: var(--accent); margin: 0 0 .9rem; }
+
+  .edu ul {
+    margin: 0;
+    padding-left: 1.1rem;
     color: var(--muted);
-    font-size: .94rem;
+    font-size: .92rem;
   }
 
-  .card .num {
-    display: block;
-    font-size: .72rem;
-    letter-spacing: .18em;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
+  .edu li { margin-bottom: .35rem; }
+  .edu li strong { color: var(--fg); font-weight: 600; }
 
-  /* ---------- work ---------- */
+  /* ---------- work / projects ---------- */
   .work-list {
     display: grid;
     gap: 1.1rem;
@@ -365,13 +421,10 @@
 
   .work-item {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1.5rem;
-    align-items: center;
+    gap: 1rem;
     padding: 1.7rem 1.8rem;
     border: 1px solid var(--line);
     border-radius: 16px;
-    text-decoration: none;
     transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
   }
 
@@ -381,25 +434,34 @@
     transform: translateX(4px);
   }
 
+  .work-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .3rem 1rem;
+  }
+
   .work-item h3 {
     font-family: var(--serif);
     font-weight: 400;
     font-size: 1.25rem;
-    margin: 0 0 .4rem;
+    margin: 0;
   }
+
+  .work-when { font-size: .82rem; color: var(--muted); white-space: nowrap; }
 
   .work-item p {
     margin: 0;
     color: var(--muted);
-    font-size: .93rem;
-    max-width: 62ch;
+    font-size: .94rem;
+    max-width: 74ch;
   }
 
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: .45rem;
-    margin-top: .9rem;
   }
 
   .tag {
@@ -411,13 +473,28 @@
     color: var(--accent);
   }
 
-  .arrow {
-    font-size: 1.3rem;
-    color: var(--muted);
-    transition: transform .25s ease, color .25s ease;
+  /* ---------- skills ---------- */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem;
   }
 
-  .work-item:hover .arrow { transform: translateX(4px); color: var(--accent); }
+  .skill-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    background: var(--bg-soft);
+  }
+
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.02rem;
+    margin: 0 0 .9rem;
+  }
+
+  .skill-card .tags { gap: .4rem; }
 
   /* ---------- contact ---------- */
   .contact {
@@ -472,6 +549,9 @@
     color: var(--muted);
   }
 
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
   /* ---------- reveal ---------- */
   .reveal {
     opacity: 0;
@@ -487,18 +567,22 @@
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   }
 
+  @media (max-width: 820px) {
+    .timeline-item { grid-template-columns: 1fr; gap: .5rem; }
+    .timeline-when { padding-top: 0; }
+  }
+
   @media (max-width: 760px) {
     .nav-links { gap: 1.2rem; }
     .about-grid { grid-template-columns: 1fr; }
     .contact-inner { grid-template-columns: 1fr; }
-    .work-item { grid-template-columns: 1fr; }
-    .arrow { display: none; }
+    .nav-extra { display: none; }
   }
 
   @media (max-width: 520px) {
-    .nav-links li:not(:last-child) { display: none; }
-    .nav-links { gap: 1rem; }
+    .nav-links { gap: .9rem; font-size: .85rem; }
     .actions .btn { width: 100%; justify-content: center; }
+    .facts li { font-size: .88rem; }
   }
 </style>
 </head>
@@ -506,11 +590,12 @@
 
 <header class="site-header" id="top-nav">
   <div class="wrap nav">
-    <a class="brand" href="#top">Chelsea CHEN</a>
+    <a class="brand" href="#top">Xiaoyang CHEN</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#focus">Focus</a></li>
-      <li><a href="#work">Work</a></li>
+      <li class="nav-extra"><a href="#experience">Experience</a></li>
+      <li class="nav-extra"><a href="#education">Education</a></li>
+      <li class="nav-extra"><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
       <li>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">
@@ -527,15 +612,15 @@
   <!-- HERO -->
   <div class="wrap hero">
     <p class="eyebrow">Hong Kong</p>
-    <h1>Chelsea CHEN — building <em>quiet, useful</em> things for the web.</h1>
+    <h1>Xiaoyang CHEN — market research, <em>measured</em> in outcomes.</h1>
     <p class="lede">
-      I am a designer and developer based in Hong Kong. I care about clear typography,
-      honest interfaces, and the small details that make a page feel effortless.
-      Currently open to freelance collaborations.
+      Marketing postgraduate at City University of Hong Kong, combining strong quantitative
+      skills with cross-border operational experience at ByteDance and OPPO. I map markets,
+      analyse funnels, and turn what the data says into plans a team can actually run.
     </p>
     <div class="actions">
-      <a class="btn btn-primary" href="#work">
-        View selected work
+      <a class="btn btn-primary" href="#experience">
+        View experience
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -552,90 +637,239 @@
       <div class="about-grid">
         <div class="about-copy reveal">
           <p>
-            <!-- EDIT: replace with your own intro. -->
-            I grew up between the harbour and the hills of Hong Kong, and that mix of
-            density and calm still shapes how I design. I work at the point where
-            <strong>visual craft meets engineering</strong> — turning rough ideas into
-            interfaces that load fast, read well, and hold up on any screen.
+            I am a marketing postgraduate at <strong>City University of Hong Kong</strong>, working
+            where market research meets execution. At ByteDance's TikTok talent team I mapped
+            Southeast Asian markets and built the dashboards that tracked every step of the hiring
+            funnel; at OPPO I ran recruitment analytics at campus scale; at Zheshang Bank I produced
+            monthly financial and consolidated statements.
           </p>
           <p>
-            My background spans editorial design, front-end development, and the
-            occasional side project that exists purely because it seemed fun. I like
-            small teams, short feedback loops, and shipping.
+            Before Hong Kong I read International Business at Huaqiao University
+            (<strong>GPA 4.41/5.0, top 10%</strong>), with an exchange semester at UTAR Malaysia where
+            I ranked first in my cohort with a 4.0/4.0 GPA. I am analytical, self-driven, and
+            curious about how tech and AI keep reshaping the way markets are researched.
           </p>
         </div>
         <ul class="facts reveal">
           <li><span class="label">Based in</span><span class="value">Hong Kong</span></li>
-          <li><span class="label">Working in</span><span class="value">Design &amp; front-end</span></li>
-          <li><span class="label">Languages</span><span class="value">English, 中文</span></li>
-          <li><span class="label">Status</span><span class="value">Open to work</span></li>
+          <li><span class="label">Studying</span><span class="value">MSc Marketing, CityU</span></li>
+          <li><span class="label">Languages</span><span class="value">English, Mandarin, Cantonese</span></li>
+          <li><span class="label">Status</span><span class="value">Open to Strategy / Project roles</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- FOCUS -->
-  <section id="focus">
+  <!-- EXPERIENCE -->
+  <section id="experience">
     <div class="wrap">
       <div class="section-head reveal">
         <span>02</span>
-        <h2>What I do</h2>
+        <h2>Experience</h2>
       </div>
-      <div class="card-grid">
-        <article class="card reveal">
-          <span class="num">A</span>
-          <h3>Interface design</h3>
-          <p>Layouts and design systems built around real content — not lorem ipsum. Type, spacing, and hierarchy first.</p>
+      <div class="timeline">
+
+        <article class="timeline-item reveal">
+          <div class="timeline-when">Feb 2026 — Jun 2026</div>
+          <div class="timeline-body">
+            <h3>ByteDance</h3>
+            <p class="timeline-role">Overseas Talent Acquisition &amp; Strategy Intern · TikTok Team (TAC)</p>
+            <ul>
+              <li><strong>Market mapping &amp; project delivery:</strong> benchmark research and talent
+                mapping across Southeast Asia (MY, ID, SG); supported 3 overseas projects end-to-end,
+                sourcing 30+ qualified resumes daily, running 5–6 pre-talks per day, onboarding 21 hires,
+                and authoring 4 core SOPs.</li>
+              <li><strong>Data analytics &amp; process optimisation:</strong> built and maintained daily
+                and weekly dashboards for team performance; analysed funnel conversion metrics to locate
+                recruitment bottlenecks and produced reports that drove HR–business collaboration.</li>
+              <li><strong>Stakeholder management:</strong> aligned with overseas business heads to adapt
+                sourcing strategy, and managed full candidate lifecycles from screening to offer
+                negotiation.</li>
+            </ul>
+          </div>
         </article>
-        <article class="card reveal">
-          <span class="num">B</span>
-          <h3>Front-end build</h3>
-          <p>Semantic HTML, modern CSS, and just enough JavaScript. Fast, accessible, and easy for the next person to maintain.</p>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-when">Sept 2025 — Jan 2026</div>
+          <div class="timeline-body">
+            <h3>OPPO</h3>
+            <p class="timeline-role">Recruitment Intern · HR Department</p>
+            <ul>
+              <li><strong>Campus operations &amp; branding:</strong> represented employer branding at
+                offline job fairs; optimised recruitment channels to screen 5,000+ resumes at an 85%
+                match rate, engaging 1,000+ candidates and onboarding 50+ hires.</li>
+              <li><strong>Funnel analytics:</strong> maintained 1,000+ candidate records and daily/weekly
+                dashboards; funnel analysis removed process bottlenecks and lifted hiring efficiency by
+                25%; authored 1 standardised recruitment SOP.</li>
+              <li><strong>Cross-functional alignment:</strong> worked with business heads to adapt pitch
+                strategies in line with shifting hiring priorities.</li>
+            </ul>
+          </div>
         </article>
-        <article class="card reveal">
-          <span class="num">C</span>
-          <h3>Small products</h3>
-          <p>Taking an idea from a notebook sketch to a deployed page: scoping, prototyping, building, and iterating.</p>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-when">Jan 2025 — Feb 2025</div>
+          <div class="timeline-body">
+            <h3>China Zheshang Bank</h3>
+            <p class="timeline-role">Intern · Finance &amp; Administration Department</p>
+            <ul>
+              <li><strong>Financial reporting:</strong> independently completed monthly financial and
+                consolidated statements.</li>
+              <li><strong>Risk indicator analysis:</strong> assessed key financial ratios and risk
+                indicators, contributing to a credit line approval of over <strong>RMB 1 billion</strong>
+                for China Railway No. 2 Engineering Group.</li>
+              <li><strong>Operations &amp; budget control:</strong> processed 100+ employee welfare
+                reimbursements and co-organised annual conferences and team-building events for 50+
+                participants.</li>
+            </ul>
+          </div>
         </article>
+
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section id="work">
+  <!-- EDUCATION -->
+  <section id="education">
     <div class="wrap">
       <div class="section-head reveal">
         <span>03</span>
-        <h2>Selected work</h2>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid">
+
+        <article class="edu reveal">
+          <div class="edu-top">
+            <h3>City University of Hong Kong</h3>
+            <span class="edu-when">Sept 2026 — Jul 2027 (expected)</span>
+          </div>
+          <p class="edu-degree">Master of Science in Marketing</p>
+          <ul>
+            <li>Relevant courses: Marketing Strategy and Planning, Consumer/Buyer Behaviour, Applied
+              Marketing Research, Digital Marketing.</li>
+          </ul>
+        </article>
+
+        <article class="edu reveal">
+          <div class="edu-top">
+            <h3>Huaqiao University</h3>
+            <span class="edu-when">Sept 2022 — Jul 2026</span>
+          </div>
+          <p class="edu-degree">Bachelor of Management in International Business</p>
+          <ul>
+            <li><strong>GPA 4.41/5.0 (Top 10%)</strong></li>
+            <li>First-Class Scholarship of Huaqiao University; High-Tone Group Elite Scholarship.</li>
+            <li>Key results: International Business (96), Practical International Trade (96),
+              Microeconomics (97), Organizational Behavior (94), Strategic Management (91),
+              International Marketing (88).</li>
+          </ul>
+        </article>
+
+        <article class="edu reveal">
+          <div class="edu-top">
+            <h3>Universiti Tunku Abdul Rahman (UTAR), Malaysia</h3>
+            <span class="edu-when">Sept 2024 — Jan 2025</span>
+          </div>
+          <p class="edu-degree">Semester Exchange Programme · International Business</p>
+          <ul>
+            <li><strong>GPA 4.0/4.0, ranked 1st (Top 1%)</strong>; completed 6 core courses with straight A's.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span>04</span>
+        <h2>Academic projects</h2>
       </div>
       <div class="work-list">
-        <!-- EDIT: swap these three items for your real projects. -->
-        <a class="work-item reveal" href="https://github.com/Chelsea1213">
-          <div>
-            <h3>Project One</h3>
-            <p>A short one-line description of what the project is and the problem it solved.</p>
-            <div class="tags"><span class="tag">Design</span><span class="tag">HTML / CSS</span></div>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
 
-        <a class="work-item reveal" href="https://github.com/Chelsea1213">
-          <div>
-            <h3>Project Two</h3>
-            <p>A short one-line description of what the project is and the problem it solved.</p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Prototype</span></div>
+        <article class="work-item reveal">
+          <div class="work-top">
+            <h3>International Trade &amp; Business Elite Challenge</h3>
+            <span class="work-when">Mar 2025 — Jun 2025</span>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+          <p>
+            Second Prize winner and team leader. Co-developed an end-to-end cross-border trade and
+            promotion strategy for "Shuji", a local horn comb brand — leading product positioning,
+            market research, and business plan formulation for target overseas markets, plus
+            multi-channel marketing plans and financial projections to test commercial feasibility.
+          </p>
+          <div class="tags"><span class="tag">Second Prize</span><span class="tag">Team lead</span><span class="tag">Market research</span><span class="tag">Financial projections</span></div>
+        </article>
 
-        <a class="work-item reveal" href="https://github.com/Chelsea1213">
-          <div>
-            <h3>Project Three</h3>
-            <p>A short one-line description of what the project is and the problem it solved.</p>
-            <div class="tags"><span class="tag">Side project</span></div>
+        <article class="work-item reveal">
+          <div class="work-top">
+            <h3>Global Governance Online Program</h3>
+            <span class="work-when">Sep 2023 — Jun 2025</span>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+          <p>
+            Completed three modules with strong grades: Integrated Marketing Communication,
+            Sustainable Media (100), and Behavioral Interviewing (100). Built practical knowledge in
+            global business strategy, startup promotion, and career readiness, and earned the
+            credential for MOE-endorsed international training opportunities.
+          </p>
+          <div class="tags"><span class="tag">IMC</span><span class="tag">Sustainable media</span><span class="tag">100 / 100</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span>05</span>
+        <h2>Skills &amp; tools</h2>
+      </div>
+      <div class="skill-grid">
+
+        <article class="skill-card reveal">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">English · IELTS 7.5</span>
+            <span class="tag">Mandarin · native</span>
+            <span class="tag">Cantonese · beginner</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Technical</h3>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">PowerPoint</span>
+            <span class="tag">Word</span>
+            <span class="tag">Python</span>
+            <span class="tag">AI-assisted research</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Marketing framework</h3>
+          <div class="tags">
+            <span class="tag">SWOT</span>
+            <span class="tag">STP</span>
+            <span class="tag">4P</span>
+            <span class="tag">Porter's Five Forces</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Analysis &amp; visualisation</h3>
+          <div class="tags">
+            <span class="tag">SPSS</span>
+            <span class="tag">STATA</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Power BI</span>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -644,25 +878,25 @@
   <section id="contact" class="contact">
     <div class="wrap contact-inner">
       <div class="reveal">
-        <h2>Let's make something.</h2>
-        <p>If you have a project, a role, or just a question — my inbox is open.</p>
+        <h2>Let's talk markets.</h2>
+        <p>For a Strategy or Project role, a research collaboration, or a question — my inbox is open.</p>
       </div>
       <div class="contact-links reveal">
-        <!-- EDIT: replace with your real email address. -->
-        <a href="mailto:hello@example.com">
+        <a href="mailto:xiaoyangc03@163.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          hello@example.com
+          xiaoyangc03@163.com
         </a>
-        <a href="https://github.com/Chelsea1213" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C4.5 3.5 3.5 3.8 3.5 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2 10.2c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
-          github.com/Chelsea1213
+        <a href="mailto:xiaoyangc03@163.com?subject=Opportunity%20for%20Xiaoyang%20(Chelsea)%20CHEN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Send a message
         </a>
+        <span style="color: var(--muted);">Hong Kong · GMT+8</span>
       </div>
     </div>
     <div class="wrap">
       <footer>
-        <span>© <span id="year">2026</span> Chelsea CHEN · Hong Kong</span>
-        <a href="#top" style="text-decoration:none; color:var(--muted);">Back to top ↑</a>
+        <span>&copy; <span id="year">2026</span> Xiaoyang CHEN (Chelsea) · Hong Kong</span>
+        <a href="#top">Back to top &uarr;</a>
       </footer>
     </div>
   </section>
